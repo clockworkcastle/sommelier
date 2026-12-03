@@ -11,6 +11,8 @@
                  [org.xerial/sqlite-jdbc "3.50.3.0"]
                  [org.postgresql/postgresql "42.7.4"]]
 
+  ;; the SQLite driver loads native code: allowed, so newer Java doesn't warn (or, later, block it)
+  :jvm-opts ["--enable-native-access=ALL-UNNAMED"]
   :main sommelier.main
   :source-paths ["src"]
   :test-paths ["test"]
@@ -18,4 +20,6 @@
   :aot [sommelier.java]
 
   :profiles {:uberjar {:aot :all
-                       :uberjar-name "sommelier.jar"}})
+                       :uberjar-name "sommelier.jar"
+                       ;; the same for java -jar sommelier.jar (Java 22+ reads this; older Java ignores it)
+                       :manifest {"Enable-Native-Access" "ALL-UNNAMED"}}})
