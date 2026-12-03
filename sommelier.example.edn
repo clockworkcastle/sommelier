@@ -1,0 +1,22 @@
+;; Copy to sommelier.edn and edit. sommelier.edn is git-ignored, but keep
+;; passwords out of it anyway: #env "NAME" reads an environment variable.
+{:db #env "SOMMELIER_DB_URL"   ; e.g. jdbc:postgresql://replica:5432/shop?user=reader&password=...
+
+ ;; Simple: map your table's columns.
+ :source {:table "order_lines"   ; may include a schema: "shop.order_lines"
+          :basket "order_id"     ; what groups items into one basket
+          :item "sku"            ; the item
+          :date "ordered_at"}    ; used for the rolling window
+
+ ;; Advanced, instead of the mapping: your own query returning columns
+ ;; named basket and item, with one ? for the window's cut-off date.
+ ;; :source {:query "SELECT o.id AS basket, l.sku AS item
+ ;;                  FROM orders o JOIN order_lines l ON l.order_id = o.id
+ ;;                  WHERE o.status = 'complete' AND o.created_at >= ?"}
+
+ :window-days 90        ; only baskets from the last 90 days (nil = all)
+ :date-type :timestamp  ; :text if dates are stored as text (common in SQLite)
+ :min-support 0.01      ; an item set must be in at least 1% of baskets
+ :min-confidence 0.2    ; a rule must be right at least 20% of the time
+ :max-size 3            ; largest item set (3 = rules like {a b} -> {c})
+ :output {:table "sommelier_rules"}}

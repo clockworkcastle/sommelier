@@ -1,0 +1,15 @@
+target/
+.lein-*
+.nrepl-port
+.cpcache/
+.idea/
+*.iml
+.calva/
+.clj-kondo/.cache/
+.lsp/
+
+# Local config and data: never commit
+sommelier.edn
+*.db
+*.log
+.env
