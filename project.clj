@@ -1,6 +1,6 @@
-(defproject sommelier "2.0.0-SNAPSHOT"
+(defproject io.github.clockworkcastle/sommelier "2.0.0-SNAPSHOT"
   :description "Finds which items go together in your own database and writes the rules to a table."
-  :url "https://github.com/Freid001/sommelier"
+  :url "https://github.com/clockworkcastle/sommelier"
   :license {:name "MIT" :url "https://opensource.org/licenses/MIT"}
 
   :dependencies [[org.clojure/clojure "1.12.0"]

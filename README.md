@@ -1,10 +1,12 @@
 # Sommelier
 
+*Knows what goes with what.* Part of [Clockwork Castle](https://github.com/clockworkcastle).
+
 **Finds which items go together in your own database, and writes the rules to a table.**
 
 A sommelier tells you what goes with what. Point Sommelier at your sales (or any other "baskets" of things), map a few columns, and it writes a table of "people who buy X also buy Y" rules that your app can read with plain SQL. No data scientist, no notebook, no service to call, and your data never leaves your database.
 
-> **Status:** v2 rewrite in progress on the `v2` branch. v1 (2017–21) was a hosted service; see [History](#history).
+> **Status:** v2, a rewrite in progress. v1 (2017–21) was a hosted service; see [History](#history).
 
 ## Contents
 - [How it works](#how-it-works)
@@ -204,7 +206,7 @@ These are item-to-item recommendations: they need no user profiles, which keeps 
 Ideas, roughly in order:
 
 - [ ] Container image (for Kubernetes CronJobs and Airflow) on GitHub Container Registry
-- [ ] Releases: the jar on GitHub Releases; the library on [Clojars](https://clojars.org/)
+- [ ] Releases: the jar on GitHub Releases; the library on [Clojars](https://clojars.org/) as `io.github.clockworkcastle/sommelier`
 - [ ] Incremental item-pair counts, so simple pair rules can update without a full run
 - [ ] FP-Growth as an alternative to Apriori for bigger data
 - [ ] `sommelier check`: test the config and connection, and show a preview of the rules
@@ -216,7 +218,7 @@ Ideas, roughly in order:
 
 ## History
 
-**v1 (2017–21)** was "market basket analysis as a service": a Clojure API with Auth0 sign-in, MongoDB storage, an SQS job queue, a scheduled task runner and Terraform for AWS. Clients pushed baskets to the API and fetched rules back. It is preserved on the `master` branch.
+**v1 (2017–21)** was "market basket analysis as a service": a Clojure API with Auth0 sign-in, MongoDB storage, an SQS job queue, a scheduled task runner and Terraform for AWS. Clients pushed baskets to the API and fetched rules back. It is archived at [Freid001/sommelier](https://github.com/Freid001/sommelier).
 
 **v2 (2026)** is a clean rewrite as a small tool that runs on your own database. No accounts, queue, MongoDB or cloud infrastructure: one jar, one config file, one output table.
 
