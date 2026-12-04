@@ -1,4 +1,4 @@
-# Sommelier
+<h1><img src="docs/logo.svg" alt="Sommelier" height="96"></h1>
 
 *Knows what goes with what.* Part of [Clockwork Castle](https://github.com/clockworkcastle).
 
