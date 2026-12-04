@@ -7,3 +7,4 @@
 - Never commit `sommelier.edn`, `.env`, `*.db` or `*.log`. Never print connection strings or passwords.
 - Commit as `freid001 <freid001@users.noreply.github.com>`. Push only when asked.
 - Official or well-established dependencies only (Clojure contrib, next.jdbc, JDBC drivers).
+- Docs (the README) follow the family's writing guide: https://clockworkcastle.github.io/writing-docs/.
