@@ -9,21 +9,21 @@ A sommelier tells you what goes with what. Point Sommelier at your sales (or any
 > **Status:** v2, a rewrite in progress. v1 (2017–21) was a hosted service; see [History](#history).
 
 ## Contents
-- [How it works](#how-it-works)
-- [Why it exists](#why-it-exists)
-- [Quick start](#quick-start)
+- [How It Works](#how-it-works)
+- [Why It Exists](#why-it-exists)
+- [Quick Start](#quick-start)
 - [Configuration](#configuration)
 - [Scheduling](#scheduling)
-- [The output table](#the-output-table)
-- [What the numbers mean](#what-the-numbers-mean)
+- [The Output Table](#the-output-table)
+- [What The Numbers Mean](#what-the-numbers-mean)
 - [Using it as a library (Clojure or Java)](#using-it-as-a-library)
-- [Use cases](#use-cases)
-- [Design decisions](#design-decisions)
+- [Use Cases](#use-cases)
+- [Design Decisions](#design-decisions)
 - [Roadmap](#roadmap)
 - [History](#history)
 - [Developing](#developing)
 
-## How it works
+## How It Works
 
 ```
 your database ──► read baskets ──► Apriori ──► rules table ──► your app reads it with SQL
@@ -39,13 +39,13 @@ your database ──► read baskets ──► Apriori ──► rules table ─
 
 The algorithm itself is well known. What Sommelier adds is everything around it: mapping to *your* schema, the rolling window, publishing safely to a table, and the measures done correctly, all out of the box.
 
-## Why it exists
+## Why It Exists
 
 Market basket analysis usually means a data scientist exporting data, running a notebook (Python's mlxtend, or Spark's FP-Growth) and building a pipeline around it. Shops with a developer but no data team rarely get that far.
 
 The closest ready-made tool was the association rules function in [Apache MADlib](https://madlib.apache.org/), a Postgres extension. MADlib has since retired, and extensions like it can't be installed on most managed databases (AWS RDS, Google Cloud SQL, Azure, Supabase) anyway. Sommelier runs *outside* the database and connects with an ordinary JDBC user, so it works anywhere you can connect to.
 
-## Quick start
+## Quick Start
 
 You need Java 21+ (and [Leiningen](https://leiningen.org/) to build from source).
 
@@ -132,7 +132,7 @@ Airflow: call the same command from a `BashOperator`, or from a `KubernetesPodOp
 Sommelier has no scheduler of its own on purpose: yours already knows about retries, alerts and time zones. In a
 Java or Clojure app, call the library from your own scheduled job instead (see below).
 
-## The output table
+## The Output Table
 
 This table is Sommelier's public contract: columns are only ever added, never renamed or removed, without a major version.
 
@@ -149,7 +149,7 @@ This table is Sommelier's public contract: columns are only ever added, never re
 | `conviction` | double, nullable | How rarely the rule is wrong compared with chance; `NULL` when confidence is 1 |
 | `generated_at` | text | When this run happened (ISO-8601, UTC) |
 
-## What the numbers mean
+## What The Numbers Mean
 
 With 5 baskets, `{beer chips nuts}`, `{beer chips}`, `{beer nuts}`, `{chips}`, `{beer chips nuts}`:
 
@@ -160,7 +160,7 @@ With 5 baskets, `{beer chips nuts}`, `{beer chips}`, `{beer nuts}`, `{chips}`, `
 
 **Lift above 1** is what you want for recommendations. Confidence alone can mislead: a rule pointing at a very popular item has high confidence even when there is no real link.
 
-## Using it as a library
+## Using It As A Library
 
 Most people will use the CLI, but the core is a library.
 
@@ -190,7 +190,7 @@ List<Map<String, Object>> rules = Sommelier.mine(
 
 In a Spring app you could call `Sommelier.run(...)` from a `@Scheduled` method instead of running the CLI.
 
-## Use cases
+## Use Cases
 
 Anything with "baskets":
 
@@ -202,7 +202,7 @@ Anything with "baskets":
 
 These are item-to-item recommendations: they need no user profiles, which keeps them simple and privacy-friendly.
 
-## Design decisions
+## Design Decisions
 
 - **A tool, not a service.** Sommelier runs on *your* data, on *your* schedule, and writes to *your* database, in the same family as Flyway or dbt. The interface is "SQL in, table out" rather than an HTTP API.
 - **Outside the database, not an extension.** Works on managed databases and on any database with a JDBC driver.
